@@ -2,67 +2,65 @@
 
 Projet Spring Boot **sans interface graphique** : couches `controller` → `service` → `repository`, DTO + mapper, 23 entités JPA et Spring Security.
 
+Dépôt source : https://github.com/yawsf1/e-doctorat-models
+
 ## Ce qui est implémenté
 
 - **Partie Candidat** (éléments non commentés du TP) :
-  - candidater sur 3 sujets maximum, avec chemin de document de projet de recherche optionnel (`pathFile`) ;
-  - modifier ses candidatures avant la date de fermeture du calendrier.
+  - candidater sur 3 sujets maximum, avec un chemin de document optionnel (`pathFile`) ;
+  - modifier ses candidatures avant la date de fermeture.
 - **Partie Professeur** (éléments non commentés du TP) :
   - proposer un sujet / thème de recherche ;
   - mettre à jour sa proposition ;
   - consulter les candidats à ses sujets.
-- **23 entités** : les tables du schéma fourni sont conservées telles quelles.
-- **Spring Security** : `SecurityFilterChain`, utilisateurs chargés depuis `auth_user` via `UserDetailsService`, rôles/authorities lus depuis `auth_group`, méthodes sécurisables avec `@PreAuthorize` (activation only).
+- **23 entités** : les tables du schéma du professeur sont conservées.
+- **Spring Security** : utilisateurs chargés depuis `auth_user`, groupes `auth_group` utilisés comme rôles, toutes les routes protégées sauf `/` et `/home`.
 
 ## Endpoints
 
 | Méthode | URL | Description |
 |---|---|---|
-| GET | `/candidats?id=1` | candidat par `id` via `@RequestParam` |
-| GET | `/candidats/1` | candidat par `id` via `@PathVariable` |
-| POST | `/candidats/1/candidatures?pathFile=...` | corps : `[1,2,3]` — candidater |
-| PUT | `/candidats/1/candidatures?pathFile=...` | corps : `[1,2,3]` — modifier avant fermeture |
+| GET | `/candidats?id=1` | candidat par `id` (`@RequestParam`) |
+| GET | `/candidats/1` | candidat par `id` (`@PathVariable`) |
+| POST | `/candidats/1/candidatures?pathFile=...` | corps `[1,2,3]` : candidater |
+| PUT | `/candidats/1/candidatures?pathFile=...` | corps `[1,2,3]` : modifier avant fermeture |
 | POST | `/professeurs/1/sujets` | proposer un sujet |
-| PUT | `/professeurs/1/sujets/5` | mettre à jour un sujet du professeur |
+| PUT | `/professeurs/1/sujets/5` | mettre à jour un sujet |
 | GET | `/professeurs/1/candidats` | candidats aux sujets du professeur |
 
-Toutes les URL sauf `/` et `/home` nécessitent une authentification.
+## Quelques précisions simples
 
-## Choix et adaptations (hors cours uniquement là où nécessaire)
+- **Java 17** est utilisé car c’est le JDK installé sur la machine.
+- **HTTP Basic** remplace le formulaire de connexion du cours : pas de page HTML, on s’authentifie avec `curl -u`.
+- Pas de nouvelle table `roles` : les groupes `auth_group` servent de rôles (ex. `ROLE_USER`).
+- Le mot de passe est stocké avec BCrypt et le préfixe `{bcrypt}`.
+- `@EnableMethodSecurity` remplace l’ancienne annotation `@EnableGlobalMethodSecurity`.
+- Le délai des candidatures est lu dans `directeur_pole_calendrier` avec `pour = "candidature"`.
+- Une option Hibernate garde les noms exacts des colonnes du professeur (ex. `villeDeNaissance`).
 
-1. **Java 17** au lieu de Java 25 : seul JDK installé dans l’environnement.
-2. **`@EnableMethodSecurity(prePostEnabled = true)`** remplace `@EnableGlobalMethodSecurity` du cours, supprimé dans Spring Security 6/7.
-3. **Pas d’entité `Role` / table `users_roles`** : les 23 tables du schéma sont conservées ; les `auth_group` servent de rôles (`SimpleGrantedAuthority`). Le nom d’un groupe est donc l’authority (ex. `ROLE_PROFESSEUR`).
-4. **HTTP Basic au lieu de `formLogin`** : conformément à « no UI », le formulaire de connexion généré par Spring Security est remplacé par l’authentification Basic. Aucun template HTML n’est ajouté.
-5. **Délai de candidature** : la ligne de `directeur_pole_calendrier` utilisée est celle dont `pour = "candidature"` (valeur non précisée dans le cours, nécessaire pour la règle « avant le délai de fermeture »).
-6. **Mot de passe** : suivre le cours, stocker `{bcrypt}` + hash BCrypt (aucun `PasswordEncoder` custom n’est déclaré, Spring utilise son `DelegatingPasswordEncoder` par défaut).
-7. **`@Transactional`** sur les méthodes qui suppriment puis ré-enregistrent les candidatures : nécessaire pour le `@Modifying` JPA.
+## Configuration locale
 
-## Configuration
-
-`application.properties` contient directement la connexion locale :
+`application.properties` contient directement :
 
 - URL : `jdbc:mysql://localhost:3306/edoct?useSSL=false&serverTimezone=Africa/Casablanca`
 - utilisateur : `edoct`
 - mot de passe : `edoct`
 
-Notez que MySQL écoute sur le port **3306** sur cette machine (pas 3307). Hibernate crée/met à jour les tables au premier démarrage (`ddl-auto=update`).
+MySQL écoute sur le port **3306** (pas 3307). Les tables sont créées/mises à jour au démarrage avec `ddl-auto=update`.
 
-`PhysicalNamingStrategyStandardImpl` est configuré pour conserver **exactement** les noms de colonnes du schéma du professeur (`villeDeNaissance`, `dateDeNaissance`, etc.) au lieu de la conversion snake_case par défaut de Spring Boot.
-
-Utilisateur API local inséré dans `auth_user` (mot de passe `{bcrypt}` + hash BCrypt) :
+Utilisateur API présent dans `auth_user` :
 
 - username : `edoct`
 - password : `edoct`
 - groupe : `ROLE_USER`
 
-Appel avec authentification Basic :
+Test rapide :
 
 ```bash
 curl -u edoct:edoct http://localhost:8080/candidats?id=1
 ```
 
-`/` et `/home` sont publics (`HomeController` retourne `OK`) ; toutes les autres URL renvoient `401` avec `WWW-Authenticate: Basic`.
+`/` et `/home` sont publics (`HomeController` retourne `OK`). Les autres routes renvoient `401` avec `WWW-Authenticate: Basic` sans authentification.
 
 ```bash
 mvn -DskipTests package

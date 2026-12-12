@@ -18,6 +18,6 @@ public class Evaluation {
     @ManyToOne @JoinColumn(name = "commission_id", insertable = false, updatable = false) public Commission commission;
     @ManyToOne @JoinColumn(name = "sujet_id", insertable = false, updatable = false) public Sujet sujet;
     @ManyToOne @JoinColumn(name = "candidat_id", insertable = false, updatable = false) public Candidat candidat;
-    protected Evaluation() {}
+    public Evaluation() {}
 }
 

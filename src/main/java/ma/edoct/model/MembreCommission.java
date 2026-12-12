@@ -11,6 +11,6 @@ public class MembreCommission {
     @Column(name = "professeur_id", nullable = false) public Long professeurId;
     @ManyToOne @JoinColumn(name = "commission_id", insertable = false, updatable = false) public Commission commission;
     @ManyToOne @JoinColumn(name = "professeur_id", insertable = false, updatable = false) public Professeur professeur;
-    protected MembreCommission() {}
+    public MembreCommission() {}
 }
 

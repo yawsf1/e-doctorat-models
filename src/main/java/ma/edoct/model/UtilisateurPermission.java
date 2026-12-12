@@ -11,6 +11,6 @@ public class UtilisateurPermission {
     @Column(name = "permission_id", nullable = false) public Integer permissionId;
     @ManyToOne @JoinColumn(name = "user_id", insertable = false, updatable = false) public Utilisateur utilisateur;
     @ManyToOne @JoinColumn(name = "permission_id", insertable = false, updatable = false) public PermissionUtilisateur permission;
-    protected UtilisateurPermission() {}
+    public UtilisateurPermission() {}
 }
 

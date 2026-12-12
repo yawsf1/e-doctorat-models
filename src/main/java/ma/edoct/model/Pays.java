@@ -8,6 +8,6 @@ import java.time.LocalTime;
 public class Pays {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) public Long id;
     @Column(nullable = false) public String nom;
-    protected Pays() {}
+    public Pays() {}
 }
 

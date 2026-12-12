@@ -8,6 +8,6 @@ import java.time.LocalTime;
 public class Etablissement {
     @Id @Column(name = "idEtablissement", length = 10) public String idEtablissement;
     @Column(name = "nomEtablissement", nullable = false, length = 255) public String nomEtablissement;
-    protected Etablissement() {}
+    public Etablissement() {}
 }
 

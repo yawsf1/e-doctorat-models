@@ -11,6 +11,6 @@ public class UtilisateurGroupe {
     @Column(name = "group_id", nullable = false) public Integer groupId;
     @ManyToOne @JoinColumn(name = "user_id", insertable = false, updatable = false) public Utilisateur utilisateur;
     @ManyToOne @JoinColumn(name = "group_id", insertable = false, updatable = false) public GroupeUtilisateur groupe;
-    protected UtilisateurGroupe() {}
+    public UtilisateurGroupe() {}
 }
 

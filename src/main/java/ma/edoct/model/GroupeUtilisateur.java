@@ -8,6 +8,7 @@ import java.time.LocalTime;
 public class GroupeUtilisateur {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) public Integer id;
     @Column(nullable = false, length = 150) public String name;
-    protected GroupeUtilisateur() {}
+    public GroupeUtilisateur() {}
+    public GroupeUtilisateur(String name) { this.name = name; }
 }
 

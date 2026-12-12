@@ -13,6 +13,6 @@ public class Ced {
     @Column(nullable = false, length = 255) public String titre;
     @Column(name = "directeur_id") public Long directeurId;
     @ManyToOne @JoinColumn(name = "directeur_id", insertable = false, updatable = false) public Professeur directeur;
-    protected Ced() {}
+    public Ced() {}
 }
 

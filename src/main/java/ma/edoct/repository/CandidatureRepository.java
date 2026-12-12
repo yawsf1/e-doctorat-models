@@ -12,9 +12,9 @@ import java.util.List;
 
 @Repository
 public interface CandidatureRepository extends JpaRepository<Candidature, Long> {
-    List<Candidature> findByCandidatId(Long candidatId);
+    List<Candidature> findByCandidat_Id(Long candidatId);
 
-    long countByCandidatId(Long candidatId);
+    long countByCandidat_Id(Long candidatId);
 
     @Query("select distinct c.candidat from Candidature c where c.sujet.professeurId = :professeurId")
     List<Candidat> findCandidatsByProfesseurId(@Param("professeurId") Long professeurId);

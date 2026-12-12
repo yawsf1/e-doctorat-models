@@ -17,6 +17,6 @@ public class Laboratoire {
     @ManyToOne @JoinColumn(name = "ced_id", insertable = false, updatable = false) public Ced ced;
     @ManyToOne @JoinColumn(name = "directeur_id", insertable = false, updatable = false) public Professeur directeur;
     @ManyToOne @JoinColumn(name = "etablissement_id", insertable = false, updatable = false) public Etablissement etablissement;
-    protected Laboratoire() {}
+    public Laboratoire() {}
 }
 

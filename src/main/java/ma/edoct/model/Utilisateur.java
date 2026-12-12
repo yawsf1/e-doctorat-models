@@ -35,7 +35,19 @@ public class Utilisateur implements Serializable, UserDetails {
     )
     public Set<GroupeUtilisateur> groupes = new HashSet<>();
 
-    protected Utilisateur() {}
+    public Utilisateur() {}
+
+    public Utilisateur(String username, String password, String email, String firstName, String lastName) {
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.first_name = firstName;
+        this.last_name = lastName;
+        this.is_active = true;
+        this.is_staff = false;
+        this.is_superuser = false;
+        this.date_joined = LocalDateTime.now();
+    }
 
     @Override public String getUsername() { return username; }
     @Override public String getPassword() { return password; }

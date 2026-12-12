@@ -11,6 +11,6 @@ public class GroupePermission {
     @Column(name = "permission_id", nullable = false) public Integer permissionId;
     @ManyToOne @JoinColumn(name = "group_id", insertable = false, updatable = false) public GroupeUtilisateur groupe;
     @ManyToOne @JoinColumn(name = "permission_id", insertable = false, updatable = false) public PermissionUtilisateur permission;
-    protected GroupePermission() {}
+    public GroupePermission() {}
 }
 

@@ -20,6 +20,6 @@ public class Professeur {
     @ManyToOne @JoinColumn(name = "etablissement_id", insertable = false, updatable = false) public Etablissement etablissement;
     @ManyToOne @JoinColumn(name = "labo_id", insertable = false, updatable = false) public Laboratoire laboratoire;
     @ManyToOne @JoinColumn(name = "user_id", insertable = false, updatable = false) public Utilisateur utilisateur;
-    protected Professeur() {}
+    public Professeur() {}
 }
 

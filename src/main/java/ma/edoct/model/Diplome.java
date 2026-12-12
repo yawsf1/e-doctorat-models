@@ -19,6 +19,6 @@ public class Diplome {
     @Column(name = "moyen_general", nullable = false) public Double moyen_general;
     @Column(name = "candidat_id", nullable = false) public Long candidatId;
     @ManyToOne @JoinColumn(name = "candidat_id", insertable = false, updatable = false) public Candidat candidat;
-    protected Diplome() {}
+    public Diplome() {}
 }
 

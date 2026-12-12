@@ -18,7 +18,7 @@ public class Sujet {
     @ManyToOne @JoinColumn(name = "coDirecteur_id", insertable = false, updatable = false) private Professeur coDirecteur;
     @ManyToOne @JoinColumn(name = "formationDoctorale_id", insertable = false, updatable = false) private FormationDoctorale formationDoctorale;
 
-    protected Sujet() {}
+    public Sujet() {}
     public Sujet(String titre, String description, boolean publier, Long professeurId, Long coDirecteurId, Long formationDoctoraleId) {
         this.titre = titre; this.description = description; this.publier = publier;
         this.professeurId = professeurId; this.coDirecteurId = coDirecteurId; this.formationDoctoraleId = formationDoctoraleId;

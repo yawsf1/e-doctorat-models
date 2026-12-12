@@ -2,3 +2,6 @@ target/
 .maven-cache/
 .idea/
 *.iml
+
+uploads/
+docker/mysql/init/*.sql

@@ -12,6 +12,6 @@ public class Commission {
     @Column(name = "heure", nullable = false) public LocalTime heure;
     @Column(name = "labo_id", nullable = false) public Long laboratoireId;
     @ManyToOne @JoinColumn(name = "labo_id", insertable = false, updatable = false) public Laboratoire laboratoire;
-    protected Commission() {}
+    public Commission() {}
 }
 

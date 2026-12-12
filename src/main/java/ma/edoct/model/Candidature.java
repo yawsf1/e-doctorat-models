@@ -1,5 +1,7 @@
 package ma.edoct.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 @Entity
@@ -7,9 +9,9 @@ import jakarta.persistence.*;
 public class Candidature {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY) private Long id;
     @Column(name = "pathFile", length = 100) private String pathFile;
-    @ManyToOne(optional = false) @JoinColumn(name = "sujet_id", nullable = false) private Sujet sujet;
-    @ManyToOne(optional = false) @JoinColumn(name = "candidat_id", nullable = false) private Candidat candidat;
-    protected Candidature() {}
+    @ManyToOne(optional = false, fetch = FetchType.LAZY) @JoinColumn(name = "sujet_id", nullable = false) @JsonIgnore private Sujet sujet;
+    @ManyToOne(optional = false, fetch = FetchType.LAZY) @JoinColumn(name = "candidat_id", nullable = false) @JsonIgnore private Candidat candidat;
+    public Candidature() {}
     public Candidature(Candidat candidat, Sujet sujet, String pathFile) {
         this.candidat = candidat; this.sujet = sujet; this.pathFile = pathFile;
     }
@@ -21,4 +23,10 @@ public class Candidature {
     public Sujet getSujet() { return sujet; }
     public void setPathFile(String value) { pathFile = value; }
     public void setSujet(Sujet value) { sujet = value; }
+
+    @JsonProperty("sujetTitre")
+    public String getSujetTitre() { return sujet == null ? null : sujet.getTitre(); }
+
+    @JsonProperty("valider")
+    public Boolean getValider() { return null; }
 }

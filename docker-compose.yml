@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: edoct-db
+    environment:
+      MYSQL_DATABASE: edoct
+      MYSQL_USER: edoct
+      MYSQL_PASSWORD: edoct
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: edoct-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/edoct?useSSL=false&serverTimezone=Africa/Casablanca&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: edoct
+      SPRING_DATASOURCE_PASSWORD: edoct
+      APP_OAUTH2_SUCCESS_URL: http://localhost:5173/professeur
+      # Optional Google OAuth2 (professor)
+      # SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID: your-client-id
+      # SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET: your-client-secret
+      # SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_SCOPE: openid,profile,email
+    ports:
+      - "8081:8080"
+    volumes:
+      - uploads_data:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: edoct-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
+  uploads_data:

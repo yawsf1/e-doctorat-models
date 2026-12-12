@@ -10,6 +10,6 @@ public class PermissionUtilisateur {
     @Column(nullable = false, length = 255) public String name;
     @Column(name = "content_type_id", nullable = false) public Integer contentTypeId;
     @Column(nullable = false, length = 100) public String codename;
-    protected PermissionUtilisateur() {}
+    public PermissionUtilisateur() {}
 }
 

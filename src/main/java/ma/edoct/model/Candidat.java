@@ -30,6 +30,8 @@ public class Candidat {
     @Column(nullable = false) public boolean fonctionaire;
     @ManyToOne @JoinColumn(name = "pays_id", insertable = false, updatable = false) public Pays pays;
     @ManyToOne @JoinColumn(name = "user_id", insertable = false, updatable = false) public Utilisateur utilisateur;
-    protected Candidat() {}
+    public Candidat() {}
+
+    public Integer getUserId() { return userId; }
 }
 

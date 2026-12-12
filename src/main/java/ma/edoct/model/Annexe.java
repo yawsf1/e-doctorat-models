@@ -12,6 +12,6 @@ public class Annexe {
     @Column(name = "pathFile", nullable = false, length = 100) public String pathFile;
     @Column(name = "diplome_id", nullable = false) public Long diplomeId;
     @ManyToOne @JoinColumn(name = "diplome_id", insertable = false, updatable = false) public Diplome diplome;
-    protected Annexe() {}
+    public Annexe() {}
 }
 

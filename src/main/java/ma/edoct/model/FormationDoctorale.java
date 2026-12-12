@@ -16,6 +16,6 @@ public class FormationDoctorale {
     @Column(name = "etablissement_id", nullable = false, length = 10) public String etablissementId;
     @ManyToOne @JoinColumn(name = "ced_id", insertable = false, updatable = false) public Ced ced;
     @ManyToOne @JoinColumn(name = "etablissement_id", insertable = false, updatable = false) public Etablissement etablissement;
-    protected FormationDoctorale() {}
+    public FormationDoctorale() {}
 }
 

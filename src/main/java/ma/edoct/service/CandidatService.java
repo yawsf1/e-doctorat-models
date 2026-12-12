@@ -54,10 +54,10 @@ public class CandidatService {
 
         List<Long> ids = sujetIds == null ? List.of() : sujetIds.stream().distinct().collect(toList());
         verifierNombreSujets(ids);
-        if (candidatureRepository.countByCandidatId(candidatId) + ids.size() > MAX_SUJETS) {
+        if (candidatureRepository.countByCandidat_Id(candidatId) + ids.size() > MAX_SUJETS) {
             throw new IllegalArgumentException("Un candidat ne peut postuler qu'à 3 sujets au maximum");
         }
-        List<Long> dejaPostules = candidatureRepository.findByCandidatId(candidatId).stream()
+        List<Long> dejaPostules = candidatureRepository.findByCandidat_Id(candidatId).stream()
                 .map(Candidature::getSujetId)
                 .collect(toList());
         if (ids.stream().anyMatch(dejaPostules::contains)) {
